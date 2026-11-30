@@ -17,6 +17,18 @@ test("landing page escapes configured text rather than injecting markup", async 
   });
 });
 
+test("landing page treats placeholder-like text and dollar signs in URLs literally", async () => {
+  const name = "Catalog %%APP_COUNT%%";
+  const githubURL = "https://example.test/$$/catalog";
+  await withBuilder({ site: { name, githubURL } }, async (result, dir) => {
+    assert.equal(result.status, 0, result.stderr);
+    const html = await fs.readFile(path.join(dir, "dist/index.html"), "utf8");
+    assert.ok(html.includes(`<h1>${name}</h1>`));
+    assert.ok(html.includes(`<a href="${githubURL}">GitHub</a>`));
+    assert.ok(html.includes('<h2 id="apps-title">Apps (0)</h2>'));
+  });
+});
+
 for (const { label, config, expectedName } of [
   { label: "default name", config: {}, expectedName: "iOS Apps" },
   { label: "source name fallback", config: { site: { name: "" }, source: { name: "Apps & Tools" } }, expectedName: "Apps &amp; Tools" },

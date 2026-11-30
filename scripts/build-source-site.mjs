@@ -213,16 +213,19 @@ async function renderIndex(apps) {
     altstore: `altstore://source?url=${encodeURIComponent(sourceURL)}`,
     sidestore: `sidestore://source?url=${encodeURIComponent(sourceURL)}`
   };
+  const replacements = {
+    SOURCE_NAME: escapeHTML(site.name || config.source?.name || "iOS Apps"),
+    SOURCE_DESCRIPTION: escapeHTML(site.description || "AltStore and SideStore source."),
+    SOURCE_URL: escapeHTML(sourceURL),
+    AVATAR_URL: escapeHTML(site.avatarURL || config.source?.iconURL || ""),
+    ALTSTORE_URL: escapeHTML(sourceLinks.altstore),
+    SIDESTORE_URL: escapeHTML(sourceLinks.sidestore),
+    GITHUB_URL: escapeHTML(site.githubURL || ""),
+    APP_COUNT: String(apps.length),
+    APP_CARDS: appCards
+  };
   const html = (await fs.readFile(indexPath, "utf8"))
-    .replaceAll("%%SOURCE_NAME%%", () => escapeHTML(site.name || config.source?.name || "iOS Apps"))
-    .replaceAll("%%SOURCE_DESCRIPTION%%", () => escapeHTML(site.description || "AltStore and SideStore source."))
-    .replaceAll("%%SOURCE_URL%%", escapeHTML(sourceURL))
-    .replaceAll("%%AVATAR_URL%%", escapeHTML(site.avatarURL || config.source?.iconURL || ""))
-    .replaceAll("%%ALTSTORE_URL%%", escapeHTML(sourceLinks.altstore))
-    .replaceAll("%%SIDESTORE_URL%%", escapeHTML(sourceLinks.sidestore))
-    .replaceAll("%%GITHUB_URL%%", escapeHTML(site.githubURL || ""))
-    .replaceAll("%%APP_COUNT%%", String(apps.length))
-    .replaceAll("%%APP_CARDS%%", appCards);
+    .replace(/%%([A-Z_]+)%%/g, (token, key) => replacements[key] ?? token);
 
   await fs.writeFile(indexPath, html);
 }
