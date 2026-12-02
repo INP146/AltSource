@@ -28,6 +28,12 @@ Add another object to `source.config.json`:
 }
 ```
 
+For each release, `assetNamePattern` picks the first asset whose name matches
+the regular expression. If no asset matches (or the pattern is omitted), the
+builder picks the first asset ending in `.ipa` (case-insensitive). To require a
+specific filename, use `assetName` instead: it takes precedence over the pattern,
+and the release is skipped if that exact asset is absent.
+
 Then add the icon under `assets/` and add a matching entry to `staticAssets`, or use a public `iconURL`.
 
 `iconPath` is the destination path under `dist/`, not the source path in the repository. For example, pair `"iconPath": "icons/another-app.png"` with:
