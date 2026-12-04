@@ -11,7 +11,7 @@ This repository can be deployed as a static AltStore / SideStore source.
 
 ## Add another app
 
-Add another object to `source.config.json`:
+Append an object like this to the top-level `apps` array in `source.config.json`:
 
 ```json
 {
@@ -34,7 +34,12 @@ builder picks the first asset ending in `.ipa` (case-insensitive). To require a
 specific filename, use `assetName` instead: it takes precedence over the pattern,
 and the release is skipped if that exact asset is absent.
 
-Then add the icon under `assets/` and add a matching entry to `staticAssets`, or use a public `iconURL`.
+Draft releases are always skipped, and prereleases are excluded unless
+`includePrereleases` is enabled for the app or in `defaults`. If no eligible
+release provides a matching asset, the build fails by default.
+
+Add the icon under `assets/` and append a matching entry to the top-level
+`staticAssets` array, or set a public `iconURL` on the app instead.
 
 `iconPath` is the destination path under `dist/`, not the source path in the repository. For example, pair `"iconPath": "icons/another-app.png"` with:
 
