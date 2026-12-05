@@ -36,7 +36,11 @@ and the release is skipped if that exact asset is absent.
 
 Draft releases are always skipped, and prereleases are excluded unless
 `includePrereleases` is enabled for the app or in `defaults`. If no eligible
-release provides a matching asset, the build fails by default.
+release provides a matching asset, the build fails by default. To list an app
+before its first matching release, set `"failOnMissingVersions": false` on
+that app. It will still appear in the source with an empty `versions` array,
+but the builder will not generate install pages for it. This setting does not
+suppress errors from the GitHub Releases API.
 
 Add the icon under `assets/` and append a matching entry to the top-level
 `staticAssets` array, or set a public `iconURL` on the app instead.
